@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every complex $n\\times n$ unitary matrix $A$",
+      "id": "unitary-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ), A ∈ Matrix.unitaryGroup (Fin n) ℂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\lambda,\\rho\\in\\mathbb{R}^n$ be the row and column phases",
+      "id": "phase-domain",
+      "lean_fragment": "(x : (Fin n → ℝ) × (Fin n → ℝ)) : ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_{jk}(\\lambda,\\rho)=e^{\\mathrm{i}(\\lambda_j+\\rho_k)}A_{jk},",
+      "id": "scaled-entries",
+      "lean_fragment": "  ∑ j, ∑ k, Complex.exp (((x.1 j + x.2 k : ℝ) : ℂ) * Complex.I) * A j k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Psi_A(\\lambda,\\rho)=n^2-\\left|\\sum_{j=1}^n\\sum_{k=1}^n B_{jk}(\\lambda,\\rho)\\right|^2.",
+      "id": "phase-potential",
+      "lean_fragment": "  (n : ℝ) ^ 2 - ‖DeVosDeBaerdemackerUnitaryScaling.scalingSum A x‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $A$ when comparing phase pairs. A pair $x$ is a local minimizer if $\\Psi_A(x)\\le\\Psi_A(y)$ for every $y$ in some neighborhood of $x$ in the usual product topology.",
+      "id": "local-premise",
+      "lean_fragment": "    ∀ x, IsLocalMin (DeVosDeBaerdemackerUnitaryScaling.landscape A) x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every local minimizer of $\\Psi_A$ a global minimizer over $\\mathbb{R}^n\\times\\mathbb{R}^n$?",
+      "id": "global-conclusion",
+      "lean_fragment": "    ∀ x, IsLocalMin (DeVosDeBaerdemackerUnitaryScaling.landscape A) x →\n      ∀ y, DeVosDeBaerdemackerUnitaryScaling.landscape A x ≤\n        DeVosDeBaerdemackerUnitaryScaling.landscape A y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also includes $n=0$, for which the phase space is a singleton and the potential is identically zero.",
+      "id": "zero-dimension",
+      "lean_fragment": "  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ), A ∈ Matrix.unitaryGroup (Fin n) ℂ →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b2b2bf57b6e8b49e34f827d2b837997c735ea02",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the fixed-matrix phase action and the implication from a local minimum in the product topology to a global minimum.",
+      "credit": "Alexis De Vos and Stijn De Baerdemacker pose this conjecture in Scaling a unitary matrix, Appendix B, pp. 15–16 of arXiv:1401.7883v2. The pinned TrureTuring result later refutes it in order three.",
+      "motivation": "The phase potential measures the progress of the Sinkhorn-like unitary scaling procedure. A nonglobal local minimum has no lower values in some phase neighborhood.",
+      "statement": "For every positive integer $n$ and every complex $n\\times n$ unitary matrix $A$, let $\\lambda,\\rho\\in\\mathbb{R}^n$ be the row and column phases and define\n\n$$\nB_{jk}(\\lambda,\\rho)=e^{\\mathrm{i}(\\lambda_j+\\rho_k)}A_{jk},\n\\qquad\n\\Psi_A(\\lambda,\\rho)=n^2-\\left|\\sum_{j=1}^n\\sum_{k=1}^n B_{jk}(\\lambda,\\rho)\\right|^2.\n$$\n\nIs every local minimizer of $\\Psi_A$ a global minimizer over $\\mathbb{R}^n\\times\\mathbb{R}^n$?",
+      "title": "De Vos–De Baerdemacker conjecture on local minima in unitary matrix scaling"
+    },
+    "zh": {
+      "contribution": "Lean 固定酉矩阵后定义双侧相位作用与势函数，并陈述通常乘积拓扑中的局部极小点也是全局极小点。",
+      "credit": "Alexis De Vos 与 Stijn De Baerdemacker 在《Scaling a unitary matrix》arXiv:1401.7883v2 附录 B 第 15–16 页定义势函数并提出猜想。TrureTuring 的固定声明随后以三阶酉矩阵否证该猜想。",
+      "motivation": "相位势函数衡量类 Sinkhorn 酉矩阵缩放的进展。非全局局部极小点的某个相位邻域中取不到更低的势值。",
+      "statement": "对每个正整数 $n$ 和每个复数域上的 $n\\times n$ 酉矩阵 $A$，取行相位和列相位 $\\lambda,\\rho\\in\\mathbb{R}^n$，定义\n\n$$\nB_{jk}(\\lambda,\\rho)=e^{\\mathrm{i}(\\lambda_j+\\rho_k)}A_{jk},\n\\qquad\n\\Psi_A(\\lambda,\\rho)=n^2-\\left|\\sum_{j=1}^n\\sum_{k=1}^n B_{jk}(\\lambda,\\rho)\\right|^2.\n$$\n\n$\\Psi_A$ 的每个局部极小点是否都是它在 $\\mathbb{R}^n\\times\\mathbb{R}^n$ 上的全局极小点？",
+      "title": "De Vos 与 De Baerdemacker 的酉矩阵缩放局部极小点猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-161325-0801-DeVosDeBaerdemackerUnitaryScalingLocalMinima",
+  "review_scope": {
+    "boundary_cases": "At n equal to zero the phase space is a singleton and the potential is identically zero. The non-strict inequalities also include equal values in positive-dimensional phase neighborhoods.",
+    "correspondence": {
+      "conclusion": "Every local minimizer for any fixed A is conjectured to have potential less than or equal to that of every phase pair for the same A.",
+      "correspondence": "The two Fin n sums encode the paper’s matrix sum, the norm is the complex modulus, IsLocalMin encodes the neighborhood comparison, and the final universal quantifier gives the global comparison.",
+      "definitions": "The two-sided diagonal phase action expands to the scaled entries in equation (8). Summing all entries and taking the squared modulus gives the subtracted term of the phase potential.",
+      "hypotheses": "The original matrix A is complex and unitary, its size is positive in the paper, and local minimality is the non-strict real comparison in the usual topology on pairs of real angle vectors.",
+      "reviewer": "site-review-f9SIxbuNPvduoDvnbEScWraBly3XIEEs9TGtWmC5lzc",
+      "scope": "The registered proposition covers the local-minimum component. The paper also poses a maximum-direction question, the zero-minimum existence question, and a convergence conjecture. The registered conjecture has a later fixed TrureTuring refutation.",
+      "source_statement": "Appendix B of arXiv:1401.7883v2 defines the phase potential on p. 15 and states the local-minimum conjecture in the first two sentences of its closing paragraph on p. 16. Section 2 on p. 4 gives the associated landscape classification."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib.LinearAlgebra.UnitaryGroup and Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds. It uses complex exponentiation, finite sums, the real order and IsLocalMin with the product topology.",
+    "domains": "A ranges over complex square unitary matrices. For each A both phase pairs belong to the product of two real vector spaces of dimension n, represented as functions on Fin n.",
+    "nonvacuity": "The size-one identity has constant potential zero and hence realizes the local-minimum premise at every phase point. The pinned TrureTuring result uses an order-three example with a lower potential away from its local minimum.",
+    "preparer": "site-publication-1b2b2bf57b6e8b49e34f827d2b837997c735ea02",
+    "reviewer": "site-review-f9SIxbuNPvduoDvnbEScWraBly3XIEEs9TGtWmC5lzc",
+    "source_sha256": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156",
+    "target_digest": "57cb9e92252b353959528f9cdc5364c0d65328485fa4ff966d25da5fb0f2c6b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexis De Vos",
+      "Stijn De Baerdemacker"
+    ],
+    "locator": "Appendix B, p. 16, the first two sentences of the final paragraph, beginning “We conjecture that all these stationary points are either maxima or saddle points or global minima.” The phase potential is defined on p. 15 after equation (8). See also §2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Alexis De Vos and Stijn De Baerdemacker formulated the conjecture in Scaling a unitary matrix. The fixed TrureTuring declaration result refutes it with a 3 × 3 complex unitary whose scaling potential attains a local minimum and has a lower value at another phase pair.",
+    "revision": "1b2b2bf57b6e8b49e34f827d2b837997c735ea02",
+    "sha256": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156"
+  },
+  "source_digest": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156",
+  "sources": {
+    "README.md": {
+      "sha256": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.UnitaryGroup\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds\n\nopen scoped BigOperators Topology\n\n/-- The sum of all entries after scaling by row and column phases. -/\nnoncomputable def DeVosDeBaerdemackerUnitaryScaling.scalingSum {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)\n    (x : (Fin n → ℝ) × (Fin n → ℝ)) : ℂ :=\n  ∑ j, ∑ k, Complex.exp (((x.1 j + x.2 k : ℝ) : ℂ) * Complex.I) * A j k\n\n/-- The potential of Appendix B, using the scaled entries from equation (8). -/\nnoncomputable def DeVosDeBaerdemackerUnitaryScaling.landscape {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)\n    (x : (Fin n → ℝ) × (Fin n → ℝ)) : ℝ :=\n  (n : ℝ) ^ 2 - ‖DeVosDeBaerdemackerUnitaryScaling.scalingSum A x‖ ^ 2\n\n/-- Every local minimum of the phase potential for a fixed unitary is global. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ), A ∈ Matrix.unitaryGroup (Fin n) ℂ →\n    ∀ x, IsLocalMin (DeVosDeBaerdemackerUnitaryScaling.landscape A) x →\n      ∀ y, DeVosDeBaerdemackerUnitaryScaling.landscape A x ≤\n        DeVosDeBaerdemackerUnitaryScaling.landscape A y\n",
+    "state": "preparing",
+    "target_digest": "57cb9e92252b353959528f9cdc5364c0d65328485fa4ff966d25da5fb0f2c6b4"
+  },
+  "target_id": "proposition"
+}
