@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-161325-0801-DeVosDeBaerdemackerUnitaryScalingLocalMinima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every complex $n\\times n$ unitary matrix $A$, let $\\lambda,\\rho\\in\\mathbb{R}^n$ be the row and column phases and define\n\n$$\nB_{jk}(\\lambda,\\rho)=e^{\\mathrm{i}(\\lambda_j+\\rho_k)}A_{jk},\n\\qquad\n\\Psi_A(\\lambda,\\rho)=n^2-\\left|\\sum_{j=1}^n\\sum_{k=1}^n B_{jk}(\\lambda,\\rho)\\right|^2.\n$$\n\nIs every local minimizer of $\\Psi_A$ a global minimizer over $\\mathbb{R}^n\\times\\mathbb{R}^n$?",
+          "title": "De Vos–De Baerdemacker conjecture on local minima in unitary matrix scaling",
+          "value": "The potential measures progress in the authors’ Sinkhorn-like scaling iteration. At a nonglobal local minimizer, phases in some neighborhood cannot lower the potential even though a lower value is attainable elsewhere in the phase space."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个复数域上的 $n\\times n$ 酉矩阵 $A$，取行相位和列相位 $\\lambda,\\rho\\in\\mathbb{R}^n$，定义\n\n$$\nB_{jk}(\\lambda,\\rho)=e^{\\mathrm{i}(\\lambda_j+\\rho_k)}A_{jk},\n\\qquad\n\\Psi_A(\\lambda,\\rho)=n^2-\\left|\\sum_{j=1}^n\\sum_{k=1}^n B_{jk}(\\lambda,\\rho)\\right|^2.\n$$\n\n$\\Psi_A$ 的每个局部极小点是否都是它在 $\\mathbb{R}^n\\times\\mathbb{R}^n$ 上的全局极小点？",
+          "title": "De Vos 与 De Baerdemacker 的酉矩阵缩放局部极小点猜想",
+          "value": "该势函数衡量作者提出的类 Sinkhorn 缩放迭代的进展。若存在非全局的局部极小点，则在它的某个相位邻域内无法降低势函数，而在相位空间的其他地方可以取得更低的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexis De Vos",
+          "Stijn De Baerdemacker"
+        ],
+        "locator": "Appendix B, p. 16, the first two sentences of the final paragraph, beginning “We conjecture that all these stationary points are either maxima or saddle points or global minima.” The phase potential is defined on p. 15 after equation (8). See also §2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Alexis De Vos and Stijn De Baerdemacker formulated the conjecture in Scaling a unitary matrix. The fixed TrureTuring declaration result refutes it with a 3 × 3 complex unitary whose scaling potential attains a local minimum and has a lower value at another phase pair.",
+        "revision": "1b2b2bf57b6e8b49e34f827d2b837997c735ea02",
+        "sha256": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156"
+      },
+      "state": "preparing",
+      "target_digest": "57cb9e92252b353959528f9cdc5364c0d65328485fa4ff966d25da5fb0f2c6b4"
+    }
+  }
 }
