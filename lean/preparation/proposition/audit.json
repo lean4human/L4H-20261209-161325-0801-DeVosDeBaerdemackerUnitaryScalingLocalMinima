@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive sizes in the main statement are covered, and the assumptions explain the trivial size-zero extension.",
+      "clause": "unitary-domain",
+      "conclusion": "For each such fixed A, the assertion compares local and global minimality in its phase space.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ gives an n by n complex matrix with the same finite index set on both axes.",
+      "dependencies": "Mathlib.LinearAlgebra.UnitaryGroup supplies the matrix group and its membership predicate.",
+      "hypotheses": "Membership in Matrix.unitaryGroup (Fin n) ℂ imposes unitarity, as required for A in Appendix B.",
+      "nonvacuity": "The one by one identity is unitary and its phase potential is constantly zero, so the local-minimum premise can occur.",
+      "quantifiers": "The outer binders range over the size n and then over all complex square matrices of that size.",
+      "scope_and_credit": "De Vos and De Baerdemacker fix a unitary A at the start of Appendix B on p. 15 and state their conjecture on p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Periodicity allows equivalent real representatives. At positive sizes real angles parameterize every diagonal unitary, with local lifts around each phase.",
+      "clause": "phase-domain",
+      "conclusion": "Changing a phase pair gives another matrix in the same two-sided diagonal-unitary orbit of A.",
+      "definitions": "The two functions on Fin n are real vectors. The first stores row angles and the second stores column angles.",
+      "dependencies": "Mathlib supplies the usual real topology, the finite function-space topology and their product topology.",
+      "hypotheses": "The unitary A is fixed when either phase pair is evaluated. Angles range over the usual real product space.",
+      "nonvacuity": "The zero pair always exists and leaves A unchanged, giving a point of each phase space being quantified over.",
+      "quantifiers": "Both the candidate x and every comparison y range over all pairs of real phase vectors for the fixed size.",
+      "scope_and_credit": "The two families of angles are the variables used by De Vos and De Baerdemacker in Appendix B, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero phase pair each complex exponential is one. When n is zero, the double sum is empty and equals zero.",
+      "clause": "scaled-entries",
+      "conclusion": "The term Complex.exp of that exponent times A j k is B at indices j and k, and the two sums give sum(B).",
+      "definitions": "The j-th row angle and k-th column angle add in ℝ. Coercion to ℂ and multiplication by the imaginary unit give the complex exponent.",
+      "dependencies": "The expression uses Mathlib complex exponentiation and imaginary unit together with finite sums and real-to-complex coercion.",
+      "hypotheses": "Each angle is real and the entry A j k belongs to the same fixed complex matrix throughout the sum.",
+      "nonvacuity": "At n equal to one, the sum consists of the single scaled entry, so both phase coordinates occur explicitly.",
+      "quantifiers": "Both sums range independently over all j and k in Fin n, corresponding to the paper indices from 1 to n.",
+      "scope_and_credit": "The scaled-entry definition is equation (8) of Appendix B on p. 15. Section 2 defines the matrix sum as the sum of all entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero both squared terms vanish. For any fixed positive size, a larger modulus gives a smaller potential.",
+      "clause": "phase-potential",
+      "conclusion": "The Lean expression subtracts the square of the whole sum’s modulus from the square of the real dimension.",
+      "definitions": "The norm of scalingSum A x is the complex modulus of the sum of the scaled entries. Both squared terms are real.",
+      "dependencies": "The definition uses the complex norm, real-valued squaring and the scalingSum definition immediately above it.",
+      "hypotheses": "The scalar matrix sum is formed before taking its norm. The formula applies to the phase scaling of the given A.",
+      "nonvacuity": "For the one by one identity the modulus is one for all phases, so the potential takes its legitimate value zero.",
+      "quantifiers": "The potential is evaluated at each phase pair x, with the size and the original matrix held fixed.",
+      "scope_and_credit": "This is the potential displayed directly after equation (8) on p. 15. The authors separately ask whether its global minimum value is zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Directions with constant potential values are compatible with the non-strict test, including the singleton phase space at n equal to zero.",
+      "clause": "local-premise",
+      "conclusion": "Equality with nearby values is allowed. IsLocalMin gives exactly the premise for the implication to global minimality.",
+      "definitions": "Mathlib IsLocalMin uses the neighborhood filter at x and the real order on the values of landscape A.",
+      "dependencies": "The statement uses Mathlib IsLocalMin with the product topology and the real less-than-or-equal relation.",
+      "hypotheses": "The comparison is made for one fixed unitary and in the usual product topology of the real angle vectors.",
+      "nonvacuity": "The potential for the one by one identity is constant, so every phase point satisfies the local premise.",
+      "quantifiers": "For each phase pair x the local premise asserts the non-strict comparison for all y in some neighborhood of x.",
+      "scope_and_credit": "The first two sentences of the Appendix B closing paragraph concern the classification of stationary points. A local minimum of the smooth phase potential is stationary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant potential satisfies the implication at every point. A strictly lower value elsewhere defeats global minimality.",
+      "clause": "global-conclusion",
+      "conclusion": "The positive target is the implication from local to global minimality, with the inequality oriented from x to y.",
+      "definitions": "Global minimality means that landscape A x is less than or equal to landscape A y throughout the phase space.",
+      "dependencies": "The conclusion uses only the phase potential defined above and the order on ℝ. The upstream theorem is used in the solution file.",
+      "hypotheses": "Unitarity and the local minimum at x trigger the assertion. The conclusion puts no neighborhood condition on y.",
+      "nonvacuity": "The one by one example realizes the premise. At order three the pinned TrureTuring declaration supplies a lower comparison value.",
+      "quantifiers": "After fixing n, A and a local minimizer x, the conclusion requires the comparison with every phase pair y.",
+      "scope_and_credit": "The positive target isolates the local-minimum part of De Vos and De Baerdemacker’s conjecture on p. 16. TrureTuring result is the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is the only added dimension. It leaves the truth of the universal positive-dimensional statement equivalent to the Lean target.",
+      "clause": "zero-dimension",
+      "conclusion": "Both sides of the global comparison equal zero at size zero, so this branch satisfies the target.",
+      "definitions": "There is one real-valued function on Fin 0 and therefore one phase pair. The double sum over Fin 0 vanishes.",
+      "dependencies": "The zero case follows from the empty finite sum and the usual zero norm and natural-number cast.",
+      "hypotheses": "For any size-zero matrix satisfying the unitary predicate, the phase comparison takes place on the same singleton.",
+      "nonvacuity": "The singleton phase space has a point satisfying the local condition, and the sole comparison reduces to zero less than or equal to zero.",
+      "quantifiers": "The Lean quantifier ranges over every natural number and therefore includes the explicitly documented value zero.",
+      "scope_and_credit": "The paper discusses positive matrix sizes. This harmless extension is declared in the frozen manuscript and agrees with the pinned Lean claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a87166c0d4f52ac4816fba7d9164d256d106687832d8ac154ab476c304a255db",
+  "repository": "lean4human/L4H-20261209-161325-0801-DeVosDeBaerdemackerUnitaryScalingLocalMinima",
+  "reviewer_operation": "site-review-f9SIxbuNPvduoDvnbEScWraBly3XIEEs9TGtWmC5lzc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the dimension and complex unitarity, the fixed matrix, both real phase vectors, the exponent and finite matrix sum, the real potential, the neighborhood hypothesis and the universal conclusion. They also account for the documented zero-dimension extension. Appendix B equation (8) and its following display fix the definitions, and the closing paragraph’s first two sentences support the local-minimum assertion. The separate sentence about zero global minimum value is outside the registered proposition.",
+  "source_digest": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156",
+  "target_id": "proposition"
+}
