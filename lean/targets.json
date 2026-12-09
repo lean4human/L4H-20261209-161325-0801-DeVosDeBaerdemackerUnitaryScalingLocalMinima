@@ -24,6 +24,30 @@
           "value": "该势函数衡量作者提出的类 Sinkhorn 缩放迭代的进展。若存在非全局的局部极小点，则在它的某个相位邻域内无法降低势函数，而在相位空间的其他地方可以取得更低的值。"
         }
       },
+      "review": {
+        "boundary_cases": "At n equal to zero the phase space is a singleton and the potential is identically zero. The non-strict inequalities also include equal values in positive-dimensional phase neighborhoods.",
+        "correspondence": {
+          "conclusion": "Every local minimizer for any fixed A is conjectured to have potential less than or equal to that of every phase pair for the same A.",
+          "correspondence": "The two Fin n sums encode the paper’s matrix sum, the norm is the complex modulus, IsLocalMin encodes the neighborhood comparison, and the final universal quantifier gives the global comparison.",
+          "definitions": "The two-sided diagonal phase action expands to the scaled entries in equation (8). Summing all entries and taking the squared modulus gives the subtracted term of the phase potential.",
+          "hypotheses": "The original matrix A is complex and unitary, its size is positive in the paper, and local minimality is the non-strict real comparison in the usual topology on pairs of real angle vectors.",
+          "reviewer": "site-review-f9SIxbuNPvduoDvnbEScWraBly3XIEEs9TGtWmC5lzc",
+          "scope": "The registered proposition covers the local-minimum component. The paper also poses a maximum-direction question, the zero-minimum existence question, and a convergence conjecture. The registered conjecture has a later fixed TrureTuring refutation.",
+          "source_statement": "Appendix B of arXiv:1401.7883v2 defines the phase potential on p. 15 and states the local-minimum conjecture in the first two sentences of its closing paragraph on p. 16. Section 2 on p. 4 gives the associated landscape classification."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib.LinearAlgebra.UnitaryGroup and Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds. It uses complex exponentiation, finite sums, the real order and IsLocalMin with the product topology.",
+        "domains": "A ranges over complex square unitary matrices. For each A both phase pairs belong to the product of two real vector spaces of dimension n, represented as functions on Fin n.",
+        "evidence": {
+          "audit_sha256": "bee44a62f82b81251de4bb45d69f0d1960683acba7eeb9c96e749bd1d965eb24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a87166c0d4f52ac4816fba7d9164d256d106687832d8ac154ab476c304a255db"
+        },
+        "nonvacuity": "The size-one identity has constant potential zero and hence realizes the local-minimum premise at every phase point. The pinned TrureTuring result uses an order-three example with a lower potential away from its local minimum.",
+        "preparer": "site-publication-1b2b2bf57b6e8b49e34f827d2b837997c735ea02",
+        "reviewer": "site-review-f9SIxbuNPvduoDvnbEScWraBly3XIEEs9TGtWmC5lzc",
+        "source_sha256": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156",
+        "target_digest": "57cb9e92252b353959528f9cdc5364c0d65328485fa4ff966d25da5fb0f2c6b4"
+      },
       "source": {
         "authors": [
           "Alexis De Vos",
@@ -35,7 +59,7 @@
         "revision": "1b2b2bf57b6e8b49e34f827d2b837997c735ea02",
         "sha256": "4a371b3d7104834daab689479d57ebc5691aa06024b7d25e70fbf39d56d1f156"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57cb9e92252b353959528f9cdc5364c0d65328485fa4ff966d25da5fb0f2c6b4"
     }
   }
